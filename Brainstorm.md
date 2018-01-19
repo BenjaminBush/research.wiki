@@ -14,3 +14,13 @@ An advanced traffic simulator. Allows feedback control (stop lights, rerouting, 
 Apache pub-sub service to send data points in cloud application.
 ### Spark
 Apache streaming platform. Allows lightning-fast cluster computing. 
+
+
+# Datasets
+Most datasets aren't really real-time. For example, the NYC traffic dataset frequently has ~10-20 entries at a given timestamp (10:34:21), and then no more entries for another 20 seconds. Almost like micro batches. 
+
+Can we just accelerate the timing in these datasets to make them seem real-time?
+
+https://www.waze.com/ccp
+http://iot.ee.surrey.ac.uk:8080/datasets.html
+http://data.beta.nyc/dataset/nyc-real-time-traffic-speed-data-feed-archived
