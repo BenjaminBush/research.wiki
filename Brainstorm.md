@@ -11,4 +11,6 @@ Allows you to create a map of a city/region and import the polygon figures into 
 
 An advanced traffic simulator. Allows feedback control (stop lights, rerouting, etc.)
 ### Kafka
+Apache pub-sub service to send data points in cloud application.
 ### Spark
+Apache streaming platform. Allows lightning-fast cluster computing. 
