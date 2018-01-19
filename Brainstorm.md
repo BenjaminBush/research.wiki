@@ -15,6 +15,9 @@ Apache pub-sub service to send data points in cloud application.
 ### Spark
 Apache streaming platform. Allows lightning-fast cluster computing. 
 
+# Traffic Control Ideas
+Use predefined traffic control algo's to flip lights/reroute public transport/ variable speed signs
+Each car could have a source and dest. Initially create route r. Have route modify in real-time.
 
 # Datasets
 Most datasets aren't really real-time. For example, the NYC traffic dataset frequently has ~10-20 entries at a given timestamp (10:34:21), and then no more entries for another 20 seconds. Almost like micro batches. 
