@@ -47,7 +47,7 @@ Select the first disc (SCSI3, ~30GB) and hit Enter to create an empty partition 
  Use as: /swap
  Go ahead and scroll down to "Done setting up the partition" and hit Enter
 
-=== Disk 2 (160 GB) ==
+=== Disk 2 (160 GB) ===
 Select the second disc (SCSI4, ~150GB) and hit Enter to create an empty partition table on this device.
 1. Mouse-key down one entry to "pri/log" and hit Enter. Hit Enter again to Create a new Partition. Here we will format this disk for LVM
  Enter New Partition Size = 150 GB
