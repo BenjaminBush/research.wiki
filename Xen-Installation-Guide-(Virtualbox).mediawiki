@@ -16,6 +16,42 @@ I have been working with 16.0.4-3, but the lab uses 14.04.
 
 Once you've completed these steps, you're ready to install the OS. 
 =Installing the OS=
+To begin the Installation, start the VM that you've created. 
+This documentation assumes familiarity with how to install a Virtual Machine and will only note the differences between this installation compared to an "express" install.
+
+==Partitioning the Disks==
+We have two disks. We will need to partition both of them. Select the Manual Option.
+
+Select the first disc (SCSI3, ~30GB) and hit Enter to create an empty partition table on this device.
+1. Mouse-key down one entry to "pri/log" and hit Enter. Hit Enter again to Create a new Partition. Here we will create the /boot partition. 
+ Enter New Partition Size = 0.3 GB
+ Partition Type = Primary
+ Location for the New Partition = Beginning
+ Use as: Ext2 file system
+ Mount Point: /boot
+
+ Go ahead and scroll down to "Done setting up the partition" and hit Enter
+
+2. Mouse-key down one entry to "pri/log" and hit Enter. Hit Enter again to Create a new Partition. Here we will create the root ("/") partition. 
+ Enter New Partition Size = 20 GB
+ Partition Type = Primary
+ Location for the New Partition = Beginning
+ Use as: Ext3 file system
+ Mount Point: /
+
+ Go ahead and scroll down to "Done setting up the partition" and hit Enter
+
+3. Mouse-key down one entry to "pri/log" and hit Enter. Hit Enter again to Create a new Partition. Here we will create the /swap partition. 
+ Enter New Partition Size = 8 GB
+ Partition Type = Primary
+ Location for the New Partition = Beginning
+ Use as: /swap
+
+ Go ahead and scroll down to "Done setting up the partition" and hit Enter
+
+
+
+
 =Post-Install Setup=
 =References=
 https://help.ubuntu.com/community/Xen
