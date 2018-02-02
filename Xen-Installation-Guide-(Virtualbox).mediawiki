@@ -105,6 +105,24 @@ Create Physical Volume
 
 Create Volume Group
  # vgcreate vg0 /dev/sdb1
+
+= Create a Test VM =
+== Create Image ==
+ #   xen-create-image --hostname=tutorial-pv-guest \
+  --memory=512mb \
+  --vcpus=2 \
+  --lvm=vg0 \
+  --dhcp \
+  --pygrub \
+  --dist=wheezy
+
+Note this command might take a few minutes to complete. Write down the information that it spits out (such as the root password). You will need it in the next step.
+
+Modify the 
+== Boot VM ==
+ # xl create -c /etc/xen/tutorial-pv-guest.cfg
+
+You're in!
 =References=
 https://help.ubuntu.com/community/Xen
 
