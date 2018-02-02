@@ -1,4 +1,4 @@
-=Preparing the VM=
+=#Preparing the VM=
 == Download ISO ==
 Download the Ubuntu Server ISO image here: https://www.ubuntu.com/download/server.
 I have been working with 16.0.4-3, but the lab uses 14.04. 
