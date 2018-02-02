@@ -47,7 +47,7 @@ Select the first disc (SCSI3, ~30GB) and hit Enter to create an empty partition 
  Use as: /swap
  Go ahead and scroll down to "Done setting up the partition" and hit Enter
 
-=== Disk 2 (160 GB) ===
+=== Disk 2 (150 GB) ===
 Select the second disc (SCSI4, ~150GB) and hit Enter to create an empty partition table on this device.
 1. Mouse-key down one entry to "pri/log" and hit Enter. Hit Enter again to Create a new Partition. Here we will format this disk for LVM
  Enter New Partition Size = 150 GB
@@ -59,8 +59,27 @@ Select the second disc (SCSI4, ~150GB) and hit Enter to create an empty partitio
 == Select and Install Software ==
 Only select Standard system utilities (no gui, etc.)
 =Post-Install Setup=
+If the install completed successfully, the VM will reboot and you can log in using the credentials you created during the installation process. 
 == Installing Xen ==
+Install the Xen hypervisor
+ $ sudo apt install xen-hypervisor-amd64
+
+Install Xen Tools
+ $ sudo apt install xen-tools
+
 == Network Setup ==
+ $ sudo apt install bridge-utils
+ $ sudo cp /etc/network/interfaces /etc/network/interfaces.bak
+ $ sudo vi /etc/network interfaces
+  auto lo eth0 xenbr0
+  iface lo inet loopback
+
+  iface xenbr0 inet dhcp
+    bridge_ports eth0
+
+  iface eth0 inet manual
+
+ $ sudo ifdown eth0 && sudo ifup xenbr0 && sudo ifup eth0
 == Configuring LVM ==
 =References=
 https://help.ubuntu.com/community/Xen
