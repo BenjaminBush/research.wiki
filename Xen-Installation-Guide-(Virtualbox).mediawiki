@@ -75,7 +75,9 @@ Confirm that you can run xen-command lines utilities:
 
 == Network Setup ==
  $ sudo apt install bridge-utils
+
  $ sudo cp /etc/network/interfaces /etc/network/interfaces.bak
+
  $ sudo vi /etc/network interfaces
   auto lo eth0 xenbr0
   iface lo inet loopback
@@ -85,6 +87,24 @@ Confirm that you can run xen-command lines utilities:
 
  $ sudo ifdown eth0 && sudo ifup xenbr0 && sudo ifup eth0
 == Configuring LVM ==
+Install LVM
+ $ sudo apt install lvm2
+
+Run fdisk utility
+ # fdisk -l
+  /dev/sda1 (/boot partition)
+  /dev/sda2 (/root partition)
+  /dev/sda3 (/swap partition)
+  . 
+  .
+  .
+  /dev/sdb1..... (this is the 150GB)
+
+Create Physical Volume
+ # pvcreate /dev/sdb1
+
+Create Volume Group
+ # vgcreate vg0 /dev/sdb1
 =References=
 https://help.ubuntu.com/community/Xen
 
