@@ -67,16 +67,20 @@ Install the Xen hypervisor
 Install Xen Tools
  $ sudo apt install xen-tools
 
+Reboot
+ $ sudo reboot
+
+Confirm that you can run xen-command lines utilities:
+ $ sudo xl list
+
 == Network Setup ==
  $ sudo apt install bridge-utils
  $ sudo cp /etc/network/interfaces /etc/network/interfaces.bak
  $ sudo vi /etc/network interfaces
   auto lo eth0 xenbr0
   iface lo inet loopback
-
   iface xenbr0 inet dhcp
     bridge_ports eth0
-
   iface eth0 inet manual
 
  $ sudo ifdown eth0 && sudo ifup xenbr0 && sudo ifup eth0
