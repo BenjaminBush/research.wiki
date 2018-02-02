@@ -22,6 +22,7 @@ This documentation assumes familiarity with how to install a Virtual Machine and
 ==Partitioning the Disks==
 We have two disks. We will need to partition both of them. Select the Manual Option.
 
+=== Disk 1 (30GB) ===
 Select the first disc (SCSI3, ~30GB) and hit Enter to create an empty partition table on this device.
 1. Mouse-key down one entry to "pri/log" and hit Enter. Hit Enter again to Create a new Partition. Here we will create the /boot partition. 
  Enter New Partition Size = 0.3 GB
@@ -29,7 +30,6 @@ Select the first disc (SCSI3, ~30GB) and hit Enter to create an empty partition 
  Location for the New Partition = Beginning
  Use as: Ext2 file system
  Mount Point: /boot
-
  Go ahead and scroll down to "Done setting up the partition" and hit Enter
 
 2. Mouse-key down one entry to "pri/log" and hit Enter. Hit Enter again to Create a new Partition. Here we will create the root ("/") partition. 
@@ -38,7 +38,6 @@ Select the first disc (SCSI3, ~30GB) and hit Enter to create an empty partition 
  Location for the New Partition = Beginning
  Use as: Ext3 file system
  Mount Point: /
-
  Go ahead and scroll down to "Done setting up the partition" and hit Enter
 
 3. Mouse-key down one entry to "pri/log" and hit Enter. Hit Enter again to Create a new Partition. Here we will create the /swap partition. 
@@ -46,13 +45,23 @@ Select the first disc (SCSI3, ~30GB) and hit Enter to create an empty partition 
  Partition Type = Primary
  Location for the New Partition = Beginning
  Use as: /swap
-
  Go ahead and scroll down to "Done setting up the partition" and hit Enter
 
+=== Disk 2 (160 GB) ==
+Select the second disc (SCSI4, ~150GB) and hit Enter to create an empty partition table on this device.
+1. Mouse-key down one entry to "pri/log" and hit Enter. Hit Enter again to Create a new Partition. Here we will format this disk for LVM
+ Enter New Partition Size = 150 GB
+ Partition Type = Primary
+ Location for the New Partition = Beginning
+ Use as: physical volume for LVM
+ Go ahead and scroll down to "Done setting up the partition" and hit Enter
 
-
-
+== Select and Install Software ==
+Only select Standard system utilities (no gui, etc.)
 =Post-Install Setup=
+== Installing Xen ==
+== Network Setup ==
+== Configuring LVM ==
 =References=
 https://help.ubuntu.com/community/Xen
 https://wiki.xenproject.org/wiki/Xen_Project_Beginners_Guide
