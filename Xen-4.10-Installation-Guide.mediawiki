@@ -26,9 +26,9 @@ Roughly following this guide: https://wiki.xenproject.org/wiki/Compiling_Xen_Fro
  # apt-get install libncurses5-dev gcc make git exuberant-ctags bc libssl-dev
 
 == Build Source ==
- Download Xen 4.10 tarball here: https://downloads.xenproject.org/release/xen/4.10.0/
+Download Xen 4.10 tarball here: https://downloads.xenproject.org/release/xen/4.10.0/
 
- Move and extract it:
+Move and extract it:
 
  $ mv ~/Downloads/xen-4.10.0.tar.gz ~/
  $ tar xzvf xen-4.10.0.tar.gz
