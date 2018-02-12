@@ -10,8 +10,9 @@
 
  # systemctl ssh restart
  # systemctl ssh enable
-= Build Xen Dependencies =
+= Build Xen =
 Roughly following this guide: https://wiki.xenproject.org/wiki/Compiling_Xen_From_Source
+== Install Dependencies == 
  # apt-get install build-essential
  # apt-get build-dep xen
  # apt-get install make gcc libc6-dev zlib1g-dev python python-dev python-twisted libncurses5-dev patch libvncserver-dev libsdl-dev
@@ -19,3 +20,75 @@ Roughly following this guide: https://wiki.xenproject.org/wiki/Compiling_Xen_Fro
  # apt-get install bcc bin86 gawk bridge-utils iproute libcurl3 libcurl4-openssl-dev bzip2 module-init-tools transfig tgif
  # apt-get install gettext libpixman-1-dev libaio-dev markdown pandoc
  # apt-get install texinfo texlive-latex-base texlive-latex-recommended texlive-fonts-extra texlive-fonts-recommended pciutils-dev mercurial
+
+== Install Additional Dependencies (discovered during install) ==
+ # apt-get install lzma-devel lzma-dev liblzma-dev liblzma g++-multilib gcc-multilib 
+ # apt-get install libncurses5-dev gcc make git exuberant-ctags bc libssl-dev
+ Download Xen 4.10 tarball here: https://downloads.xenproject.org/release/xen/4.10.0/
+ Move and extract it:
+ $ mv ~/Downloads/xen-4.10.0.tar.gz ~/
+ $ tar xzvf xen-4.10.0.tar.gz
+
+== Build Source ==
+ $ cd xen-4.10.0
+ $ ./configure
+ $ make dist -j8
+ $ sudo make install
+
+= Configure the Kernel = 
+ Get your kernel version:
+ $ uname -a 
+  Linux giant 4.13.0-32-generic
+
+ $ sudo vim /boot/config-4.13.0-32-geneirc
+
+ Check and modify all of the following options
+
+
+    Enable these core options (Processor type and features| Paravirtualized guest support]
+        CONFIG_HYPERVISOR_GUEST=y (3.10+ only)  /
+        CONFIG_PARAVIRT=y
+        CONFIG_XEN=y
+        CONFIG_PARAVIRT_GUEST=y  I cannot find it.
+        CONFIG_PARAVIRT_SPINLOCKS=y
+    And Xen pv console device support (Device Drivers|Character devices
+        CONFIG_HVC_DRIVER=y  I cannot find it but it was enabled.
+        CONFIG_HVC_XEN=y
+    And Xen disk and network support (Device Drivers|Block devices and Device Drivers|Network device support)
+        CONFIG_XEN_FBDEV_FRONTEND=y
+        CONFIG_XEN_BLKDEV_FRONTEND=y
+        CONFIG_XEN_NETDEV_FRONTEND=y
+    And the rest (Device Drivers|Xen driver support)
+        CONFIG_XEN_PCIDEV_FRONTEND=y
+        CONFIG_INPUT_XEN_KBDDEV_FRONTEND=y
+        CONFIG_XEN_FBDEV_FRONTEND=y
+        CONFIG_XEN_XENBUS_FRONTEND=y
+        CONFIG_XEN_SAVE_RESTORE=y
+        CONFIG_XEN_GRANT_DEV_ALLOC=m
+    And for tmem support:
+        CONFIG_XEN_TMEM=y
+        CONFIG_CLEANCACHE=y
+        CONFIG_FRONTSWAP=y
+        CONFIG_XEN_SELFBALLOONING=y
+
+NOTE: Xen dom0 support depends on ACPI support. Make sure you enable ACPI support or you won't see Dom0 options at all.
+
+In addition to the config options above you also need to enable:
+
+    CONFIG_X86_IO_APIC=y
+    CONFIG_ACPI=y
+    CONFIG_ACPI_PROCFS=y (optional)
+    CONFIG_XEN_DOM0=y
+    CONFIG_PCI_XEN=y
+    CONFIG_XEN_DEV_EVTCHN=y
+    CONFIG_XENFS=y
+    CONFIG_XEN_COMPAT_XENFS=y
+    CONFIG_XEN_SYS_HYPERVISOR=y
+    CONFIG_XEN_GNTDEV=y
+    CONFIG_XEN_BACKEND=y
+    CONFIG_XEN_NETDEV_BACKEND=m
+    CONFIG_XEN_BLKDEV_BACKEND=m
+    CONFIG_XEN_PCIDEV_BACKEND=m
+    CONFIG_XEN_PRIVILEGED_GUEST=y
+    CONFIG_XEN_BALLOON=y
+    CONFIG_XEN_SCRUB_PAGES=y
