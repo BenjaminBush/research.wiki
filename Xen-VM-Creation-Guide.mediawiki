@@ -86,6 +86,8 @@ Confirm that the install worked by running the following commands on Dom0
 
 = Configure SSH on the DomU = 
  # apt-get install openssh-server openssh-client
- 
 Modify your "/etc/config/ssh_config" file:
  PermitRootLogin yes
+ 
+ # systemctl restart ssh
+ # systemctl enable ssh
