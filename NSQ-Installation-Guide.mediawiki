@@ -1,5 +1,17 @@
 = Install Go = 
+ # apt-get install git
+ # wget http://golang.org/dl/go1.9.4.linux-amd64.tar.gz
+ # tar -C /usr/local -xzf go1.9.4.linux-amd64.tar.gz
+
+Edit your /etc/profile to include Go's binary path
+ export PATH=$PATH:/usr/local/go/bin
+ export GOPATH=/root/go
 == Install Dep ==
+ # go get github.com/golang/dep
+ # cd go/src/github.com/golang/dep
+ # go install ./..
+
 = Install NSQ = 
-= Test NSQ = 
+ # git clone https://github.com/nsqio/nsq /root/go/src/github.com/nsqio/nsq
 = References = 
+http://nsq.io/overview/quick_start.html
