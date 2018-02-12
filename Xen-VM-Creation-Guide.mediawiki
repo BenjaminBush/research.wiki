@@ -1,4 +1,30 @@
-= Partition Disk Spaces =
+= LVM =
+Create an empty file
+ # mkdir -p /mnt/vmdisk
+ # dd if=/dev/zero of=./mydisk1 bs=1024M count=16
+
+Bound the loop1 Dev to mydisk1
+ # losetup /dev/loop1 ./mydisk1
+
+Create a physical volume
+ # pvcreate /dev/loop1
+ # file mydisk1
+
+Create a a Volume Group on loop1
+ # vgcreate -s 8192 vg1 /dev/loop1
+
+Create a Logical Volume from the volume group
+ # lvcreate -L 8192 -n mylv1 vg1
+
+Verify the created Logic Volume
+ # ls /dev/vg1
+ # vgs
+ # lvs
+
+Make the directory to store ubuntu images
+ # mkdir /var/lib/xen/images/ubuntu-netboot
+
+Install Ubuntu to the Logical Volume
 = Configuration File = 
 = Installation = 
 = Boot VM = 
