@@ -103,3 +103,23 @@ In addition to the config options above you also need to enable:
     CONFIG_XEN_PRIVILEGED_GUEST=y
     CONFIG_XEN_BALLOON=y
     CONFIG_XEN_SCRUB_PAGES=y
+
+== Set Grub ==
+Modify the "etc/default/grub" file to reflect the following options:
+ 6 GRUB_DEFAULT=0
+ 7 #GRUB_HIDDEN_TIMEOUT=0
+ 8 GRUB_HIDDEN_TIMEOUT_QUIET=false
+ 25 GRUB_GFXMODE=640x480
+
+ # update-grub
+ # reboot
+
+On reboot, you will need to run the following command:
+sudo /etc/init.d/xencommons start
+
+Using the following update-rc.d command still has not worked for me, so I've added the above command to my ~/.bash_profile
+
+Confirm that Xen-4.10 was installed:
+
+ $ sudo xl list
+ $ sudo xl info
