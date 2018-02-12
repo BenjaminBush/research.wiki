@@ -43,6 +43,43 @@ ubuntu_test.cfg
 = Installation = 
  # xl create ubuntu_test.cfg -c
 Follow the installation steps like every other OS install. It's okay once the installation is complete for you not to be able to see the DomU from an $ sudo xl list command yet
-= Boot VM = 
+
+Now the OS is installed on the LV that we created. 
 == Configuration File ==
+Before we can boot the VM, we need to change the configuration file again so that it knows to use the installed OS (bootloader) instead of going through another install. Comment out the kernel and ramdisk lines and uncomment the bootloader:
+
+ubuntu_test.cfg
+ name="ubuntu"
+ disk=[ 'phy:/dev/vg1/mylv1,xvda,rw' ]
+ vif=[ 'ip=192.168.0.119' ]
+ kernel='/var/lib/xen/images/ubuntu-netboot/vmlinuz'
+ ramdisk='/var/lib/xen/images/ubuntu-netboot/initrd.gz'
+ extra = 'debian-installer/ext/always_halt=true --console=hvc0'
+ #bootloader='/usr/local/bin/pygrub'
+ memory = 1024
+ vcpus = 1
+= Boot VM = 
+ # xl create -c ubuntu_test.cfg
 == Networking == 
+Once you're in to the VM, you need to modify the networking options to reflect those in the configuration file.
+ 
+In the "/etc/network/interfaces" file, have the following:
+ auto eth0
+ iface eth0 inet static
+          address 192.168.0.119
+          netmask 255.255.255.0
+          network 192.168.0.0
+          broadcast 192.168.0.255
+          gateway 192.168.0.1
+          dns-nameservers 192.168.0.1 8.8.8.8
+
+ # systemctl restart networking
+ Verify that you can ping the Dom0 and outside of the network:
+ $ ping 192.168.0.118
+ $ ping www.google.com
+
+Confirm that the install worked by running the following commands on Dom0
+ $ ping <ip.address.of.vm>
+ $ sudo xl list
+ < shows your new vm (and ID) in output >
+ # xl console <VMID>
