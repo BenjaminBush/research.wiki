@@ -83,3 +83,9 @@ Confirm that the install worked by running the following commands on Dom0
  $ sudo xl list
  < shows your new vm (and ID) in output >
  # xl console <VMID>
+
+= Configure SSH on the DomU = 
+ # apt-get install openssh-server openssh-client
+ 
+Modify your "/etc/config/ssh_config" file:
+ PermitRootLogin yes
