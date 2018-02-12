@@ -44,10 +44,10 @@ Roughly following this guide: https://wiki.xenproject.org/wiki/Compiling_Xen_Fro
 
  $ sudo vim /boot/config-4.13.0-32-geneirc
 
- Check and modify all of the following options
+Check and modify all of the following options
 
 
-    Enable these core options (Processor type and features| Paravirtualized guest support]
+Enable these core options (Processor type and features| Paravirtualized guest support]
 
         CONFIG_HYPERVISOR_GUEST=y (3.10+ only)  /
         CONFIG_PARAVIRT=y
@@ -55,18 +55,18 @@ Roughly following this guide: https://wiki.xenproject.org/wiki/Compiling_Xen_Fro
         CONFIG_PARAVIRT_GUEST=y  I cannot find it.
         CONFIG_PARAVIRT_SPINLOCKS=y
 
-    And Xen pv console device support (Device Drivers|Character devices
+And Xen pv console device support (Device Drivers|Character devices
 
         CONFIG_HVC_DRIVER=y  I cannot find it but it was enabled.
         CONFIG_HVC_XEN=y
 
-    And Xen disk and network support (Device Drivers|Block devices and Device Drivers|Network device support)
+And Xen disk and network support (Device Drivers|Block devices and Device Drivers|Network device support)
 
         CONFIG_XEN_FBDEV_FRONTEND=y
         CONFIG_XEN_BLKDEV_FRONTEND=y
         CONFIG_XEN_NETDEV_FRONTEND=y
 
-    And the rest (Device Drivers|Xen driver support)
+And the rest (Device Drivers|Xen driver support)
 
         CONFIG_XEN_PCIDEV_FRONTEND=y
         CONFIG_INPUT_XEN_KBDDEV_FRONTEND=y
@@ -75,7 +75,7 @@ Roughly following this guide: https://wiki.xenproject.org/wiki/Compiling_Xen_Fro
         CONFIG_XEN_SAVE_RESTORE=y
         CONFIG_XEN_GRANT_DEV_ALLOC=m
 
-    And for tmem support:
+And for tmem support:
 
         CONFIG_XEN_TMEM=y
         CONFIG_CLEANCACHE=y
