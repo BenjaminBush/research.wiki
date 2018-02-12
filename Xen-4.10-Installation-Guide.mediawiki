@@ -24,12 +24,14 @@ Roughly following this guide: https://wiki.xenproject.org/wiki/Compiling_Xen_Fro
 == Install Additional Dependencies (discovered during install) ==
  # apt-get install lzma-devel lzma-dev liblzma-dev liblzma g++-multilib gcc-multilib 
  # apt-get install libncurses5-dev gcc make git exuberant-ctags bc libssl-dev
- Download Xen 4.10 tarball here: https://downloads.xenproject.org/release/xen/4.10.0/
- Move and extract it:
- $ mv ~/Downloads/xen-4.10.0.tar.gz ~/
- $ tar xzvf xen-4.10.0.tar.gz
 
 == Build Source ==
+ Download Xen 4.10 tarball here: https://downloads.xenproject.org/release/xen/4.10.0/
+
+ Move and extract it:
+
+ $ mv ~/Downloads/xen-4.10.0.tar.gz ~/
+ $ tar xzvf xen-4.10.0.tar.gz
  $ cd xen-4.10.0
  $ ./configure
  $ make dist -j8
