@@ -21,12 +21,28 @@ Verify the created Logic Volume
  # vgs
  # lvs
 
+= Configuration File = 
 Make the directory to store ubuntu images
  # mkdir /var/lib/xen/images/ubuntu-netboot
 
-Install Ubuntu to the Logical Volume
-= Configuration File = 
+Get the necessary files from an archive
+ # wget http://archive.ubuntu.com/ubuntu/dists/precise-updates/main/installer-amd64/current/images/netboot/xen/vmlinuz
+ # wget http://archive.ubuntu.com/ubuntu/dists/precise-updates/main/installer-amd64/current/images/netboot/xen/initrd.gz
+
+Create the Xen Cfg file
+ubuntu_test.cfg
+ name="ubuntu"
+ disk=[ 'phy:/dev/vg1/mylv1,xvda,rw' ]
+ vif=[ 'ip=192.168.0.119' ]
+ kernel='/var/lib/xen/images/ubuntu-netboot/vmlinuz'
+ ramdisk='/var/lib/xen/images/ubuntu-netboot/initrd.gz'
+ extra = 'debian-installer/ext/always_halt=true --console=hvc0'
+ #bootloader='/usr/local/bin/pygrub'
+ memory = 1024
+ vcpus = 1
 = Installation = 
+ # xl create ubuntu_test.cfg -c
+Follow the installation steps like every other OS install. It's okay once the installation is complete for you not to be able to see the DomU from an $ sudo xl list command yet
 = Boot VM = 
 == Configuration File ==
 == Networking == 
