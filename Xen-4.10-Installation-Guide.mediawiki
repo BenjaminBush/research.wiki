@@ -15,17 +15,6 @@ Roughly following this guide: https://wiki.xenproject.org/wiki/Compiling_Xen_Fro
 == Install Dependencies == 
  # apt-get install build-essential
  # apt-get build-dep xen
-
-= Configure Xen Network =
-Your "/etc/network/interfaces" file should look similar to the following
-
- auto lo ens1 xenbr0
- iface lo inet loopback
- iface xenbr0 inet dhcp
-         pre-up brctl addbr xenbr0
-         bridge_ports ens1
- iface ens1 inet manual
-
  # apt-get install make gcc libc6-dev zlib1g-dev python python-dev python-twisted libncurses5-dev patch libvncserver-dev libsdl-dev
  # apt-get install iasl libbz2-dev e2fslibs-dev git-core uuid-dev ocaml ocaml-findlib libx11-dev bison flex xz-utils libyajl-dev
  # apt-get install bcc bin86 gawk bridge-utils iproute libcurl3 libcurl4-openssl-dev bzip2 module-init-tools transfig tgif
@@ -134,3 +123,13 @@ Confirm that Xen-4.10 was installed:
 
  $ sudo xl list
  $ sudo xl info
+
+= Configure Xen Network =
+Your "/etc/network/interfaces" file should look similar to the following
+
+ auto lo ens1 xenbr0
+ iface lo inet loopback
+ iface xenbr0 inet dhcp
+         pre-up brctl addbr xenbr0
+         bridge_ports ens1
+ iface ens1 inet manual
