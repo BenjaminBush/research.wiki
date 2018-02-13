@@ -8,3 +8,6 @@ https://linode.com/docs/databases/hadoop/install-configure-run-spark-on-top-of-h
 Resource requirements:
 
 https://spark.apache.org/docs/latest/hardware-provisioning.html
+
+
+SUMO should be installed on server, not on a vm. No need in wasting VM resources to install a Desktop package. Ask Haoran/Dr. Lu about this when we can start considering the GUI
