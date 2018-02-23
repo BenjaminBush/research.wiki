@@ -6,10 +6,13 @@
 Edit your /etc/profile to include Go's binary path
  export PATH=$PATH:/usr/local/go/bin
  export GOPATH=/root/go
+ export PATH=$PATH:/$GOPATH/bin
+
+ # source /etc/profile
 == Install Dep ==
  # go get github.com/golang/dep
  # cd go/src/github.com/golang/dep
- # go install ./..
+ # go install ./...
 
 = Install NSQ = 
  # git clone https://github.com/nsqio/nsq /root/go/src/github.com/nsqio/nsq
