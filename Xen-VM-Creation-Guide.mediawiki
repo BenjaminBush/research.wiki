@@ -2,6 +2,7 @@
 Create an empty file
  # mkdir -p /mnt/vmdisk
  # dd if=/dev/zero of=./mydisk1 bs=1024M count=16
+ <dd if=/dev/zero of=./newdisk bs=1M count=GB*1024>
 
 Bound the loop1 Dev to mydisk1
  # losetup /dev/loop1 ./mydisk1
@@ -11,7 +12,7 @@ Create a physical volume
  # file mydisk1
 
 Create a a Volume Group on loop1
- # vgcreate -s 8192 vg1 /dev/loop1
+ # vgcreate vg1 /dev/loop1
 
 Create a Logical Volume from the volume group
  # lvcreate -L 8192 -n mylv1 vg1
