@@ -9,7 +9,11 @@
      - ~~NSQ~~
      - ~~Spark~~
      - ~~Hadoop~~
-* Hello World, NSQ Application
-* Hello World, Spark Application
-* Spark and Xen Communication
+* ~~Hello World, NSQ Application~~
+* ~~Hello World, Spark Application~~
+* ~~Spark and Xen Communication~~
      - Write custom NSQReceiver for Spark Streaming
+* Build finalized virtual machines
+     - NSQ Publisher
+     - Spark Engine
+     - Need resource allocation chart to complete this (IOT RTM Meeting 2/28). 
