@@ -1,6 +1,8 @@
 # Total Resources Available on Server:
 VCPUs: 16
+
 RAM: 64GB
+
 Disk Space: 1TB
 
 # Goals:
