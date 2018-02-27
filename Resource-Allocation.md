@@ -21,6 +21,12 @@ Disk Space: 1TB
 * Jiangnan:
 * Leiquan:
 * Ben:
-     - Spark Engine
-     - NSQ Publisher
+     - Spark Engine. Used for real-time traffic control. Compute intensive
+          + IP Address: 192.168.0.120
+          + Ideal resource requirements: 8 VCPUs, 32 GB RAM, 300 GB Disk Space
+          + Minimum resource requirements: 4 VCPUs, 12 GB RAM, 100 GB Disk Space
+     - NSQ Publisher. Used to publish traffic data to Spark Engine
+          + IP Address. 192.168.0.121
+          + Ideal resource requirements: 4 VCPUs, 16 GB RAM, 50 GB Disk Space
+          + Minimum resource requirements: 1 VCPU, 4 GB RAM, 25 GB Disk Space
 * Anybody else on the server?
