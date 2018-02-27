@@ -8,11 +8,11 @@ Disk Space: 1TB
 2. Provide as many resources to virtual machines as possible
 
 # Proposal:
-* Reserve 25% of total resources for Server:
-     - VCPUS: 4
-     - RAM: 16GB
-     - Disk Space: 250 GB
+* Reserve the following resources for Server:
+     - VCPUS: 2
+     - RAM: 8GB
+     - Disk Space: 100 GB
 * Remaining Resources:
-     - VCPUS: 12
-     - RAM: 48GB
-     - Disk Space: 750 GB
+     - VCPUS: 14
+     - RAM: 56GB
+     - Disk Space: 900 GB
