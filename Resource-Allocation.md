@@ -23,7 +23,7 @@ Disk Space: 1TB
 * Jiangnan:
 * Leiquan:
 * Ben:
-     - Spark Engine. Used for real-time traffic control. Compute intensive
+     - Compute Enigne. Used for real-time traffic control. 
           + IP Address: 192.168.0.120
           + Ideal resource requirements: 8 VCPUs, 32 GB RAM, 300 GB Disk Space
           + Minimum resource requirements: 2 VCPUs, 8 GB RAM, 100 GB Disk Space
