@@ -3,9 +3,9 @@ We need a way for our NSQ Publisher to send data to an NSQ Consumer, and import 
 1. Run an NSQ Consumer on the Spark VM, and store the data into HDFS, where spark can query and access it. This is easy to implement, but I have concerns about how "real-time" it will be. Spark would somehow need to be notified of new inputs/data points. 
 2. Implement an NSQ Consumer in the form of a Custom Spark Streaming Receiver. This will take some work to do, but I think it is the better option for the following reasons: 
 
-\ta. Real-time
+ a. Real-time
 
-\tb. Industry standard
+ b. Industry standard
 
  c. Cleaner overall design
 
