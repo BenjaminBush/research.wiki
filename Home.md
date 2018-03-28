@@ -5,3 +5,6 @@ This is where I document my installation guides, how-to's, and other discoveries
 
 How to implement traffic prediction?
 - Need to train model offline, and then plug it in to Spark Streaming... hmmm
+
+
+Good for understanding fundamentals of traffic theory: https://arxiv.org/pdf/physics/0507126.pdf
