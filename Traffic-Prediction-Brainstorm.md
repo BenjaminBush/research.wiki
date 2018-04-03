@@ -1,5 +1,7 @@
 Collection of interesting arXiv papers and GitHub Repo's + Datsets with cool ideas for traffic prediction algos:
 
+PeMS howto: http://pems.dot.ca.gov/PeMS_Intro_User_Guide_v5.pdf
+
 * http://ieeexplore.ieee.org/document/7804912/
 * https://pdfs.semanticscholar.org/2a58/66ee10c7ab2a0369513a48bd5df0190ea9b5.pdf
 * https://github.com/xiaochus/TrafficFlowPrediction
