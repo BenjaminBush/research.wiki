@@ -8,3 +8,5 @@ How to implement traffic prediction?
 
 
 Good for understanding fundamentals of traffic theory: https://arxiv.org/pdf/physics/0507126.pdf
+
+This is crucial for porting our pretrained Keras model into production: https://deeplearning4j.org/model-import-keras
