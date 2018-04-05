@@ -12,3 +12,5 @@ Good for understanding fundamentals of traffic theory: https://arxiv.org/pdf/phy
 This is crucial for porting our pretrained Keras model into production: https://deeplearning4j.org/model-import-keras
 
 We can save it as an h5 file, but beware of the scaler/preprocessing step, we might have to retransform the data/do some array manipulation once we load the model. 
+
+Timestep: https://deeplearning4j.org/usingrnns#rnntimestep
