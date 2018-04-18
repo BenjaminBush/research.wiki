@@ -21,7 +21,9 @@ Disk Space: 1TB
 
 # How do we distribute the resources to accommodate everyone's needs?
 * Jiangnan:
+     - N/A
 * Leiquan:
+    - 4 GB RAM, 2 VCPUS, 10 GB
 * Ben:
      - Compute Enigne. Used for real-time traffic control. 
           + IP Address: 192.168.0.120
