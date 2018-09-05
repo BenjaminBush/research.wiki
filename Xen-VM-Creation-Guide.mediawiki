@@ -49,6 +49,8 @@ Now the OS is installed on the LV that we created.
 == Configuration File ==
 Before we can boot the VM, we need to change the configuration file again so that it knows to use the installed OS (bootloader) instead of going through another install. Comment out the kernel and ramdisk lines and uncomment the bootloader:
 
+We should change the disk line to point to the image file instead of the logical volume. This way, it should persist on reboot
+
 ubuntu_test.cfg
  name="ubuntu"
  disk=[ 'phy:/dev/vg1/mylv1,xvda,rw' ]
