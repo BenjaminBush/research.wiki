@@ -51,6 +51,8 @@ Before we can boot the VM, we need to change the configuration file again so tha
 
 We should change the disk line to point to the image file instead of the logical volume. This way, it should persist on reboot
 
+/home/../Xen/../
+
 ubuntu_test.cfg
  name="ubuntu"
  disk=[ 'phy:/dev/vg1/mylv1,xvda,rw' ]
