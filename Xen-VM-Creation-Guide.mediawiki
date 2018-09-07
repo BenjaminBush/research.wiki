@@ -92,11 +92,15 @@ Confirm that the install worked by running the following commands on Dom0
 
 
 dd if=/dev/zero of=./VM1.img bs=1024M count=16
+
 mknod -m640 /dev/loop1 b 7 8
+
 losetup /dev/loop1 VM1.img
+
 mkfs.ext4 /dev/loop1
 
 make the *.cfg file and using xl
+
 xl create ubuntu_test.cfg -c
 
 Modify your Cfg file Over
